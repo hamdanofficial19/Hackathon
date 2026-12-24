@@ -1,0 +1,887 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset=utf8>
+  <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <style>
+    :root {
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #000
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    [hidden]:not([hidden=until-found i]) {
+      display: none !important
+    }
+  </style>
+</head>
+
+<body>
+  <title>Rizq Connect</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="claude:search"
+    content="Website for donating leftover event food in Pakistan. Donors report food and quantity, welfare organizations register and claim it. Roman Urdu, clean bright white, green and orange design with Home, Donate, Food list, Welfare and About pages.">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+  <style>
+    /* 1. Colors */
+    :root {
+      color-scheme: light;
+      --bg: #fff;
+      --fg: #10231a;
+      --muted: #52665b;
+      --line: #e3eee7;
+      --green: #0a8f4e;
+      --orange: #ff7a1a;
+      --red: #c62828;
+      --mint: #dcfce9;
+      --peach: #ffedd9;
+      --sky: #e0f1ff
+    }
+
+    /* 2. Basic */
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.65 'DM Sans', system-ui, sans-serif
+    }
+
+    h1,
+    h2,
+    h3,
+    .logo {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.2;
+      letter-spacing: -.02em
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0 0 .5em;
+      text-wrap: balance
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 9vw, 4.2rem);
+      color: var(--green);
+      margin-bottom: .2em
+    }
+
+    h2 {
+      font-size: 1.6rem
+    }
+
+    h3 {
+      font-size: 1.1rem
+    }
+
+    p {
+      margin: 0 0 .8em
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 2px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: auto;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px))
+    }
+
+    section.page>.wrap {
+      padding-block: 32px
+    }
+
+    section.page>.hero-wrap {
+      padding-top: 0
+    }
+
+    /* 3. Header and menu */
+    header {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 5;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line)
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--bg);
+      z-index: 10
+    }
+
+    header .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 12px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--fg);
+      text-decoration: none
+    }
+
+    .logo svg {
+      color: var(--green)
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: .9rem
+    }
+
+    nav a[aria-current] {
+      background: var(--green);
+      color: #fff
+    }
+
+    nav a.hot {
+      background: var(--red);
+      color: #fff
+    }
+
+    /* 4. Home top */
+    .hero {
+      text-align: center;
+      margin-top: 20px;
+      border-radius: 28px;
+      padding: 48px 20px;
+      background: linear-gradient(120deg, var(--mint), #fff9e8 55%, var(--peach))
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin-inline: auto
+    }
+
+    .hero .mission {
+      font-weight: 700;
+      font-size: 1.1rem
+    }
+
+    .pill,
+    .tag {
+      display: inline-block;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: .8rem
+    }
+
+    .pill {
+      background: var(--orange);
+      padding: 5px 14px;
+      margin-bottom: 18px
+    }
+
+    /* 5. Cards and buttons */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: 16px
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      min-width: 0;
+      overflow-wrap: anywhere
+    }
+
+    .roles {
+      margin-block: 24px 48px
+    }
+
+    .roles .card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 0;
+      background: var(--mint)
+    }
+
+    .roles .card p {
+      flex: 1
+    }
+
+    .roles .card+.card {
+      background: var(--peach)
+    }
+
+    .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px
+    }
+
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 99px;
+      padding: 13px 26px;
+      font: 700 .95rem 'DM Sans', system-ui, sans-serif;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      background: var(--green);
+      color: #fff
+    }
+
+    .roles .card+.card .icon,
+    .roles .card+.card .btn {
+      background: var(--orange);
+      color: var(--fg)
+    }
+
+    /* 6. Steps and counts */
+    #p-home .grid:not(.roles) .card {
+      border: 0;
+      background: var(--sky)
+    }
+
+    #p-home .grid:not(.roles) .card:nth-child(2) {
+      background: var(--mint)
+    }
+
+    #p-home .grid:not(.roles) .card:nth-child(3) {
+      background: var(--peach)
+    }
+
+    .num {
+      display: inline-block;
+      background: #fff;
+      color: var(--green);
+      border-radius: 99px;
+      padding: 3px 12px;
+      font-weight: 700;
+      font-size: .8rem;
+      margin-bottom: 12px
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 40px;
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 20px 8px;
+      text-align: center;
+      color: var(--muted)
+    }
+
+    .stats h3 {
+      font-size: 2.2rem;
+      color: var(--green);
+      margin: 0
+    }
+
+    /* 7. Forms */
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: 20px
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 700;
+      font-size: .92rem;
+      min-width: 0
+    }
+
+    .full {
+      grid-column: 1/-1
+    }
+
+    input,
+    select,
+    textarea {
+      font: inherit;
+      width: 100%;
+      min-height: 50px;
+      padding: 11px 12px;
+      border: 2px solid #9dbcab;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--fg)
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--green)
+    }
+
+    label.check {
+      flex-direction: row;
+      gap: 10px;
+      font-weight: 500
+    }
+
+    label.check input {
+      width: auto;
+      min-height: 0
+    }
+
+    #p-welfare>.wrap>h2~h2 {
+      margin-top: 48px
+    }
+
+    label:has(>#me) {
+      max-width: 340px;
+      margin-bottom: 18px
+    }
+
+    .msg {
+      font-weight: 700
+    }
+
+    .err {
+      color: var(--red)
+    }
+
+    .pick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px
+    }
+
+    .pick button {
+      font: inherit;
+      font-size: .85rem;
+      text-align: left;
+      cursor: pointer;
+      padding: 18px;
+      border-radius: 20px;
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--fg)
+    }
+
+    .pick b {
+      display: block;
+      font-size: 1.1rem
+    }
+
+    .pick button[aria-pressed="true"] {
+      border-color: var(--green);
+      background: var(--mint)
+    }
+
+    #pk-other[aria-pressed="true"] {
+      border-color: var(--orange);
+      background: var(--peach)
+    }
+
+    /* 8. Live board and alerts */
+    .tag {
+      background: var(--mint);
+      padding: 3px 10px;
+      margin-bottom: 10px
+    }
+
+    .tag.done {
+      background: var(--line)
+    }
+
+    .note {
+      border: 1px dashed var(--green);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 16px
+    }
+
+    .alertbar {
+      display: block;
+      margin: 14px auto 0;
+      max-width: 928px;
+      width: calc(100% - 32px);
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 14px
+    }
+
+    .explain {
+      background: var(--peach);
+      border: 2px solid var(--orange);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px
+    }
+
+    .explain ol {
+      margin: 0;
+      padding-left: 20px
+    }
+
+    .card.alertcard {
+      border: 2px solid var(--red);
+      background: #fff1f0
+    }
+
+    .alertcard .tag {
+      background: var(--red);
+      color: #fff
+    }
+
+    .phone {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--red);
+      user-select: all
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-block: 24px;
+      text-align: center;
+      font-size: .88rem
+    }
+
+    /* 9. Mobile */
+    @media (max-width:640px) {
+      header {
+        position: static
+      }
+
+      nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px
+      }
+
+      nav a {
+        text-align: center;
+        padding: 5px 4px;
+        font-size: .82rem
+      }
+
+      .card {
+        padding: 20px
+      }
+
+      .btn {
+        width: 100%
+      }
+
+      .pick {
+        grid-template-columns: 1fr
+      }
+
+      .stats {
+        font-size: .78rem
+      }
+    }
+  </style>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="13" fill="currentColor" />
+          <path d="M10 26h28a14 12 0 0 1-28 0z" fill="#fff" />
+          <path d="M24 22c-10-6-6-14 0-9 6-5 10 3 0 9z" fill="#fff" />
+        </svg>Rizq Connect</a>
+      <nav><a href="#home">Home</a><a href="#donate">Donate Food</a><a href="#food">Live Board</a><a href="#alerts"
+          id="nav-alerts" hidden>Alerts</a><a href="#welfare">For Welfare</a><a href="#about">About Us</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <a id="alertbar" class="alertbar" href="#alerts" role="alert" hidden></a>
+    <section class="page" id="p-home">
+      <div class="wrap hero-wrap">
+        <div class="hero"><span class="pill">Hamara Maqsad</span>
+          <h1>Koi bhooka na soye</h1>
+          <p class="mission">Our mission: connecting food donors with welfare organizations</p>
+          <p>Khane ki koi bhi cheez zaya na karein. Hamein batayein, aur registered welfare teams usay zarooratmandon
+            tak pohanchayengi.</p>
+        </div>
+        <div class="grid roles">
+          <div class="card"><span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M3 12h18a9 9 0 0 1-18 0zM8 8V4M12 8V3M16 8V4" />
+              </svg></span>
+            <h2>I want to donate food</h2>
+            <p>Event ka khana, ration, phal sabzi, bakery ya packed items, ghar ho ya dukaan, sab donate karein.</p><a
+              class="btn" href="#donate">Donate Food</a>
+          </div>
+          <div class="card"><span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="9" cy="8" r="3" />
+                <path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6" />
+              </svg></span>
+            <h2>We are a welfare organization</h2>
+            <p>Register karein, available food dekhein aur pickup confirm karein.</p><a class="btn ghost"
+              href="#welfare">Register Your Welfare</a>
+          </div>
+        </div>
+        <h2>How it works</h2>
+        <div class="grid">
+          <div class="card"><span class="num">Step 1</span>
+            <h3>Share your food</h3>
+            <p class="muted">Quantity, address aur pickup time likhein.</p>
+          </div>
+          <div class="card"><span class="num">Step 2</span>
+            <h3>Welfare accepts</h3>
+            <p class="muted">Welfare team aap se phone par contact karti hai.</p>
+          </div>
+          <div class="card"><span class="num">Step 3</span>
+            <h3>Food reaches people</h3>
+            <p class="muted">Khana time par zarooratmandon mein distribute hota hai.</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div>
+            <h3 id="s-food">0</h3>Food donations
+          </div>
+          <div>
+            <h3 id="s-org">0</h3>Welfare registered
+          </div>
+          <div>
+            <h3 id="s-taken">0</h3>Pickups accepted
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="p-donate" hidden>
+      <div class="wrap">
+        <h2>Donate Food</h2>
+        <div class="pick" role="group" aria-label="Donation type">
+          <button type="button" id="pk-cooked" aria-pressed="true"><b>Cooked Food</b>Event, shadi ya ghar ka pakka hua
+            khana</button>
+          <button type="button" id="pk-other" aria-pressed="false"><b>Other Food Items</b>Ration, fruits, sabzi, bakery,
+            packed items</button>
+        </div>
+        <div class="card">
+          <form id="donate">
+            <label class="full" id="l-cat">Category<select id="d-cat" name="category">
+                <option hidden>Cooked food</option>
+                <option>Ration (atta, chawal, daal)</option>
+                <option>Fruits &amp; vegetables</option>
+                <option>Bakery items</option>
+                <option>Packed food</option>
+                <option>Drinks &amp; dairy</option>
+                <option>Other food item</option>
+              </select></label>
+            <label class="full" id="l-type">Food type<select id="d-type" name="type">
+                <option value="fresh">Fresh bacha hua khana (for people)</option>
+                <option value="waste">Jhoota / plate waste (sirf animals ya compost)</option>
+              </select></label>
+            <label>Your name<input id="d-name" name="name" required maxlength="80"></label>
+            <label>Phone number<input id="d-phone" name="phone" type="tel" required maxlength="20"
+                placeholder="03XX XXXXXXX"></label>
+            <label>Source<select id="d-event" name="event">
+                <option>Shadi / Walima</option>
+                <option>Dawat / Party</option>
+                <option>Restaurant / Hotel</option>
+                <option>Office event</option>
+                <option>Niaz / Mehfil</option>
+                <option>Home</option>
+                <option>Bakery / Shop</option>
+                <option>Farm / Market</option>
+                <option>Other</option>
+              </select></label>
+            <label>Food items<input id="d-food" name="food" required maxlength="120"
+                placeholder="Biryani, atta, bread, seb"></label>
+            <label>Quantity<input id="d-qty" name="qty" type="number" min="1" max="100000" required></label>
+            <label>Unit<select id="d-unit" name="unit">
+                <option>Servings (people)</option>
+                <option>Kg</option>
+                <option>Deg (cauldron)</option>
+                <option>Boxes</option>
+                <option>Packets</option>
+                <option>Litres</option>
+              </select></label>
+            <label id="l-cooked">Cooking time<input id="d-cooked" name="cooked" type="datetime-local" required></label>
+            <label>Pickup before<input id="d-until" name="until" type="datetime-local" required></label>
+            <label class="full">Pickup address<textarea id="d-addr" name="address" required rows="2"
+                maxlength="300"></textarea></label>
+            <label class="check full"><input id="d-safe" type="checkbox" required><span id="d-safetext">I confirm ke
+                khana fresh aur saaf hai, aur plate ka bacha hua nahi.</span></label>
+            <div class="full"><button class="btn">Submit Donation</button> <span class="msg" role="status"></span></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="p-food" hidden>
+      <div class="wrap">
+        <h2>Live Board</h2>
+        <p class="muted">Apni organization select karein, phir "View details" dabayein. Aik waqt mein aik hi welfare
+          donation dekh sakti hai (10 minute).</p>
+        <label>Your organization<select id="me"></select></label>
+        <div id="foodlist" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="p-alerts" hidden>
+      <div class="wrap">
+        <h2>Admin Alerts</h2>
+        <div class="explain">
+          <h3>Alert kab aata hai?</h3>
+          <p>Jab koi khana post ho aur <b>1 ghante tak koi welfare "View details" na dabaye</b>.</p>
+          <h3>Ab aap kya karein?</h3>
+          <ol>
+            <li>Donor ko call karke poochein ke khana abhi mojood aur theek hai.</li>
+            <li>Kisi qareeb ki registered welfare ko call karein.</li>
+            <li>Welfare ko Live Board par "View details" dabane ko kahein. Alert khud hat jayega.</li>
+          </ol>
+        </div>
+        <div id="alertlist" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="p-welfare" hidden>
+      <div class="wrap">
+        <h2>Welfare Registration</h2>
+        <p class="muted">Apni organization ki details neeche boxes mein likhein.</p>
+        <div class="card">
+          <form id="welfare">
+            <label>Organization name<input id="w-name" name="name" required maxlength="100"></label>
+            <label>Contact person<input id="w-person" name="person" required maxlength="80"></label>
+            <label>Phone number<input id="w-phone" name="phone" type="tel" required maxlength="20"></label>
+            <label>City<input id="w-city" name="city" required maxlength="60"></label>
+            <label>Service area<input id="w-area" name="area" required maxlength="120"></label>
+            <label>People you can serve<input id="w-cap" name="capacity" type="number" min="1" max="100000"
+                required></label>
+            <div class="full"><button class="btn">Register Now</button> <span class="msg" role="status"></span></div>
+          </form>
+        </div>
+        <h2 style="margin-top:28px">Registered Organizations</h2>
+        <div id="orglist" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="p-about" hidden>
+      <div class="wrap">
+        <h2>About Us</h2>
+        <p><b>Hamara maqsad: koi bhooka na soye.</b></p>
+        <p>Our mission simple hai: kam food waste, aur zyada logon tak khana.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Food safety</h3>
+            <p>Pakne ke 2 ghante ke andar fridge ya garam (60°C se upar) rakhein. Jis khane se boo aaye ya zyada der
+              bahar raha ho, na dein.</p>
+          </div>
+          <div class="card">
+            <h3>Please note</h3>
+            <p>Yeh website donor aur welfare ko milati hai. Khane ki jaanch donor aur tanzeem ki zimmedari hai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap muted">Rizq Connect · Koi bhooka na soye</div>
+  </footer>
+
+  <script>
+    (async () => {
+      const $ = s => document.querySelector(s), pages = ['home', 'donate', 'food', 'welfare', 'about', 'alerts'];
+      function route() {
+        const h = location.hash.slice(1), p = pages.includes(h) ? h : 'home';
+        pages.forEach(x => $('#p-' + x).hidden = x !== p);
+        document.querySelectorAll('nav a').forEach(a => a.hash === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+        scrollTo(0, 0)
+      }
+      addEventListener('hashchange', () => { route(); render() }); route();
+
+      let food = [], orgs = [], db = null;
+      const el = (t, text, cls) => { const e = document.createElement(t); if (text != null) e.textContent = text; if (cls) e.className = cls; return e };
+      const when = v => v ? new Date(v).toLocaleString('en-PK', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+      const HOUR = 3600000, VIEW = 600000;
+      let me = '', isAdmin = false;
+      const unseen = f => !f.takenBy && !f.firstViewedAt && Date.now() - f.at > HOUR;
+      function render() {
+        $('#s-food').textContent = food.length; $('#s-org').textContent = orgs.length; $('#s-taken').textContent = food.filter(f => f.takenBy).length;
+        const sel = $('#me'); sel.replaceChildren(new Option(orgs.length ? 'Select organization' : 'Pehle welfare register karein', ''), ...orgs.map(o => new Option(o.name))); sel.value = me; me = sel.value;
+        const fl = $('#foodlist'); fl.replaceChildren();
+        if (!food.length) fl.append(el('p', 'No food listed yet. "Donate Food" page se pehli donation add karein.', 'muted'));
+        [...food].sort((a, b) => b.at - a.at).forEach(f => {
+          const c = el('div', null, 'card'), expired = new Date(f.until) < new Date();
+          const locked = f.viewUntil > Date.now(), mine = locked && me && f.viewBy === me;
+          c.append(el('span', f.takenBy ? 'Accepted' : expired ? 'Expired' : locked ? 'Being viewed' : 'Available', 'tag' + (f.takenBy ? ' done' : '')), el('h3', f.food));
+          if (f.type === 'waste') c.append(el('p', 'Jhoota khana: insanon ke liye nahi. Sirf animals ya compost.', 'msg err'));
+          c.append(el('p', `${f.category || 'Cooked food'} · ${f.qty} ${f.unit}`), el('p', `Pickup before: ${when(f.until)}`, 'muted'));
+          if (f.takenBy) c.append(el('p', 'Accepted by: ' + f.takenBy, 'msg'));
+          else if (!expired) {
+            const m = el('p', '', 'msg err');
+            const act = (label, fn) => { const b = el('button', label, 'btn'); b.onclick = async () => { b.disabled = true; try { const r = await fn(); if (r) { m.textContent = r; b.disabled = false } } catch { m.textContent = 'Save nahi hua. Ijazat ya internet check karein.'; b.disabled = false } }; return b };
+            if (mine) {
+              c.append(el('p', `${f.name} · ${f.phone}`), el('p', f.address), el('p', `${f.event}${f.cooked ? ' · Cooked: ' + when(f.cooked) : ''}`, 'muted'), act('Accept Pickup', () => claim(f.id, me)), m)
+            }
+            else if (locked) c.append(el('p', f.viewBy + ' is waqt dekh rahi hai.', 'muted'));
+            else c.append(act('View details', () => view(f.id)), m)
+          }
+          fl.append(c)
+        });
+        const late = food.filter(f => unseen(f)), al = $('#alertlist'); al.replaceChildren();
+        if (!late.length) al.append(el('p', 'Koi alert nahi.', 'muted'));
+        late.forEach(f => { const c = el('div', null, 'card'); c.classList.add('alertcard'); c.append(el('span', `⚠ ${Math.floor((Date.now() - f.at) / HOUR)} ghante se kisi ne nahi dekha`, 'tag'), el('h3', f.food), el('p', `${f.qty} ${f.unit}`), el('p', `Donor: ${f.name}`), el('p', f.phone, 'phone'), el('p', f.address), el('p', `Posted: ${when(f.at)}. Pickup before: ${when(f.until)}`, 'muted')); al.append(c) });
+        $('#nav-alerts').textContent = late.length ? `Alerts (${late.length})` : 'Alerts';
+        $('#nav-alerts').classList.toggle('hot', late.length > 0);
+        const bar = $('#alertbar'); bar.hidden = !(late.length && isAdmin && location.hash !== '#alerts');
+        bar.textContent = `⚠ ${late.length} donation 1 ghante se kisi welfare ne nahi dekhi. Yahan dabayein.`;
+        const ol = $('#orglist'); ol.replaceChildren();
+        if (!orgs.length) ol.append(el('p', 'No organization registered yet.', 'muted'));
+        orgs.forEach(o => { const c = el('div', null, 'card'); c.append(el('h3', o.name), el('p', `${o.area}, ${o.city}`), el('p', `${o.person} · ${o.phone}`), el('p', `${o.capacity}  people`, 'muted')); ol.append(c) });
+      }
+      const local = { get(k) { try { return JSON.parse(localStorage.getItem(k)) || [] } catch { return [] } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } } };
+      async function save(col, data) {
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), row = { ...data, at: Date.now() };
+        if (db) await db.doc(col + '/' + id).set(row);
+        else { const list = local.get(col); list.push({ id, ...row }); local.set(col, list); col === 'donations' ? food = list : orgs = list; render() }
+      }
+      const tab = Math.random().toString(36).slice(2);
+      async function patch(id, change) {
+        if (db) await db.doc('donations/' + id).update(change);
+        else { Object.assign(food.find(f => f.id === id), change); local.set('donations', food); render() }
+      }
+      async function view(id) {
+        if (!me) return 'Pehle upar apni organization select karein.';
+        let f = food.find(f => f.id === id);
+        if (db) {
+          const ref = db.doc('donations/' + id);
+          if (!(await ref.acquire({ holder: tab, ttlMs: 5000 })).acquired) return 'Koi aur welfare abhi khol rahi hai.';
+          f = (await ref.get()).data()
+        }
+        if (f.takenBy) return 'Ye donation accept ho chuki hai.';
+        if (f.viewUntil > Date.now() && f.viewBy !== me) return f.viewBy + ' is waqt dekh rahi hai.';
+        await patch(id, { viewBy: me, viewUntil: Date.now() + VIEW, firstViewedAt: f.firstViewedAt || Date.now() });
+      }
+      async function claim(id, org) {
+        const f = db ? (await db.doc('donations/' + id).get()).data() : food.find(f => f.id === id);
+        if (f.takenBy || f.viewBy !== org || f.viewUntil < Date.now()) return 'Time khatam ho gaya, dobara View details dabayein.';
+        await patch(id, { takenBy: org });
+      }
+      $('#me').onchange = e => { me = e.target.value; render() };
+      setInterval(() => { if (document.activeElement?.id !== 'me') render() }, 30000);
+      const typeSel = $('#d-type');
+      function syncType() {
+        const w = typeSel.value === 'waste', u = $('#d-unit');
+        [...u.options].forEach(o => o.disabled = w && o.text === 'Servings (people)');
+        if (w && u.selectedOptions[0].disabled) u.value = 'Kg';
+        $('#d-safetext').textContent = w ? 'I confirm ke ye jhoota khana hai, insanon ke liye nahi, aur is mein plastic ya tissue nahi.' : 'I confirm ke khana fresh aur saaf hai, aur plate ka bacha hua nahi.';
+        $('#d-safe').checked = false
+      }
+      typeSel.addEventListener('change', syncType);
+      function syncCat() {
+        const c = $('#d-cat').value === 'Cooked food';
+        $('#l-cooked').hidden = $('#l-type').hidden = !c;
+        $('#d-cooked').required = c; if (!c) { $('#d-cooked').value = ''; typeSel.value = 'fresh' }
+        syncType();
+        if (!c) $('#d-safetext').textContent = 'I confirm ke ye cheez saaf aur istemal ke qabil hai, aur expire nahi hui.'
+      }
+      $('#d-cat').addEventListener('change', syncCat);
+      function pick(cooked) {
+        const c = $('#d-cat');
+        c.value = cooked ? 'Cooked food' : c.options[1].value; $('#l-cat').hidden = cooked;
+        $('#pk-cooked').setAttribute('aria-pressed', cooked); $('#pk-other').setAttribute('aria-pressed', !cooked); syncCat()
+      }
+      $('#pk-cooked').onclick = () => pick(true); $('#pk-other').onclick = () => pick(false);
+      pick(true);
+      $('#donate').addEventListener('reset', () => setTimeout(() => pick($('#pk-cooked').getAttribute('aria-pressed') === 'true')));
+      let ready; const connecting = new Promise(r => ready = r);
+      function wire(form, col, ok) {
+        form.addEventListener('submit', async e => {
+          e.preventDefault();
+          const m = form.querySelector('.msg'), b = form.querySelector('button'); m.className = 'msg'; m.textContent = 'Submitting...'; b.disabled = true;
+          const data = Object.fromEntries(new FormData(form));
+          if (col === 'donations' && (new Date(data.until) <= new Date() || new Date(data.until) <= new Date(data.cooked))) { m.className = 'msg err'; m.textContent = 'Pickup time abhi aur cooking time ke baad ka hona chahiye.'; b.disabled = false; return }
+          try { await connecting; await save(col, data); form.reset(); m.textContent = ok }
+          catch { m.className = 'msg err'; m.textContent = 'Save nahi hua. Aap ko likhne ki ijazat nahi ya internet ka masla hai.' }
+          b.disabled = false
+        })
+      }
+      wire($('#donate'), 'donations', 'Thank you! Aap ki donation "Live Board" mein add ho gayi.');
+      wire($('#welfare'), 'welfare', 'Registration successful!');
+      render();
+      try { db = window.claude ? await claude.use('db') : null } catch { db = null }
+      try { const u = window.claude ? await claude.use('user') : null; isAdmin = window.claude ? !!(await u?.isOwner()) : true; $('#nav-alerts').hidden = !isAdmin; render() } catch { }
+      if (db) {
+        const rows = s => s.docs.map(d => ({ id: d.id, ...d.data() }));
+        db.collection('donations').onSnapshot(s => { food = rows(s); render() });
+        db.collection('welfare').onSnapshot(s => { orgs = rows(s); render() });
+      } else {
+        food = local.get('donations'); orgs = local.get('welfare'); render();
+        document.querySelector('main').prepend(Object.assign(el('div', 'Demo mode: data sirf isi browser mein save hota hai.', 'note wrap')));
+      }
+      ready();
+    })();
+  </script>
+
+</body>
+
+</html>
